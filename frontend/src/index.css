@@ -1,0 +1,75 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  @apply box-border;
+}
+
+html {
+  @apply scroll-smooth;
+}
+
+body {
+  @apply bg-dark-0 text-white font-sans antialiased;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  @apply w-2;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-dark-50;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-dark-400 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-dark-500;
+}
+
+/* Smooth transitions */
+@layer components {
+  .btn-primary {
+    @apply px-6 py-3 rounded-full font-semibold bg-white text-black hover:bg-gray-100 transition-colors duration-200;
+  }
+
+  .btn-secondary {
+    @apply px-6 py-3 rounded-full font-semibold bg-dark-100 text-white hover:bg-dark-200 transition-colors duration-200 border border-dark-300;
+  }
+
+  .btn-accent {
+    @apply px-6 py-3 rounded-full font-semibold bg-accent text-black hover:brightness-110 transition-all duration-200;
+  }
+
+  .card {
+    @apply bg-dark-100 rounded-2xl p-6 border border-dark-300;
+  }
+
+  .card-hover {
+    @apply card hover:border-dark-400 transition-colors duration-200 cursor-pointer;
+  }
+
+  .input-field {
+    @apply bg-dark-50 text-white px-4 py-3 rounded-lg border border-dark-300 focus:border-accent focus:outline-none transition-colors duration-200 placeholder:text-dark-400;
+  }
+}
+
+/* Animation utilities */
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slide-in {
+  animation: slideInUp 0.3s ease-out;
+}
